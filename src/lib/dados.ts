@@ -90,8 +90,9 @@ export async function calendarioDaFederacao(federacaoId: number | string, limite
 export function urlImagem(img: unknown, tamanho?: 'miniatura' | 'cartao' | 'largo'): string | null {
   if (!img || typeof img !== 'object') return null
   const f = img as Ficheiro
-  if (tamanho && f.sizes?.[tamanho]?.url) return f.sizes[tamanho]!.url!
-  return f.url ?? null
+  const url = (tamanho && f.sizes?.[tamanho]?.url) || f.url
+  // Endereço relativo: funciona em qualquer domínio (cada confraria pode ter o seu) e na versão estática.
+  return url ? url.replace(/^https?:\/\/[^/]+(?=\/api\/ficheiros\/)/, '') : null
 }
 
 export const textoAlt = (img: unknown): string => (img && typeof img === 'object' ? ((img as Ficheiro).alt ?? '') : '')
