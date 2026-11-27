@@ -83,11 +83,16 @@ export default async function EventoPagina(props: Props) {
                 <dd>{[evento.local, evento.localidade].filter(Boolean).join(', ')}</dd>
               </div>
             </dl>
-            {evento.mapa ? (
-              <a className="botao" href={evento.mapa} rel="noopener noreferrer">
-                Ver no mapa<span className="sr-only"> (outro site)</span>
+            <div className="botoes">
+              <a className="botao" href={`/${org.identificador}/eventos/${evento.endereco}/evento.ics`} download={`${evento.endereco}.ics`}>
+                Adicionar ao calendário<span className="sr-only"> (ficheiro .ics)</span>
               </a>
-            ) : null}
+              {evento.mapa ? (
+                <a className="botao botao--contorno" href={evento.mapa} rel="noopener noreferrer">
+                  Ver no mapa<span className="sr-only"> (outro site)</span>
+                </a>
+              ) : null}
+            </div>
           </aside>
         </div>
       </section>

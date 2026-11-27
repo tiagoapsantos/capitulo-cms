@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 
 import { CabecaPagina, LinhaEvento } from '@/componentes/site'
+import { SubscreverCalendario } from '@/componentes/subscrever'
 import { listar, moduloLigado, obterOrganizacao } from '@/lib/dados'
 import type { Evento } from '@/payload-types'
 
@@ -31,6 +32,7 @@ export default async function Eventos({ params }: { params: Promise<{ org: strin
             ) : (
               <p className="vazio">Sem eventos marcados.</p>
             )}
+            <SubscreverCalendario org={org} />
           </div>
           {passados.length ? (
             <div className="lateral">

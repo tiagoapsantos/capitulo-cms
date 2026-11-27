@@ -97,6 +97,11 @@ img { max-width: 100%; height: auto; display: block; }
 .botao--claro { background: #fff; color: var(--cor-escura); border-color: #fff; }
 .botao--claro:hover { background: var(--cor-suave); color: var(--cor-escura); }
 .botoes { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.botao--contorno { background: transparent; color: var(--cor-escura); }
+.botao--contorno:hover { background: var(--cor-suave); color: var(--cor-escura); }
+.subscrever { padding: 22px; margin-top: 28px; }
+.subscrever h2 { font-size: 1.3rem; margin: 0 0 6px; }
+.subscrever p { margin: 0 0 8px; color: var(--tinta-suave); }
 
 /* Grelhas e cartões */
 .grelha { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }

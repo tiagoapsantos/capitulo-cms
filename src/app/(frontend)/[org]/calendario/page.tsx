@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 
 import { CabecaPagina, LinhaEvento } from '@/componentes/site'
+import { SubscreverCalendario } from '@/componentes/subscrever'
 import { calendarioDaFederacao, obterOrganizacao } from '@/lib/dados'
 
 export const metadata = { title: 'Calendário' }
@@ -27,6 +28,7 @@ export default async function Calendario({ params }: { params: Promise<{ org: st
       />
       <section className="seccao">
         <div className="envolver" style={{ display: 'grid', gap: 36, maxWidth: 860 }}>
+          <SubscreverCalendario org={org} />
           {porMes.size === 0 ? <p className="vazio">Ainda não há eventos marcados.</p> : null}
           {[...porMes.entries()].map(([mes, lista]) => (
             <div key={mes}>
