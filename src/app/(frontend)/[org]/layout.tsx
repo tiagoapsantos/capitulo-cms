@@ -25,7 +25,7 @@ export default async function LayoutOrganizacao({
   return (
     <div className="tema" style={{ ['--cor' as string]: cor }}>
       <Cabecalho org={org} itens={itensDoMenu(org, menu)} />
-      <main id="conteudo">{children}</main>
+      <main id="conteudo" data-pagefind-body="" data-pagefind-filter={`org:${org.identificador}`}>{children}</main>
       <Rodape org={org} federacao={federacao} />
     </div>
   )

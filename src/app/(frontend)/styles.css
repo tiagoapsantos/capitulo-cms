@@ -191,3 +191,17 @@ a.evento:hover h3 { color: var(--cor); }
   .cabecalho .envolver { padding-top: 12px; padding-bottom: 12px; }
   .menu a { padding: 8px 10px; }
 }
+
+/* Pesquisa */
+.menu__pesquisa { display: inline-flex !important; align-items: center; gap: 6px; }
+.pesquisa { max-width: 760px; }
+.pesquisa__formulario label { display: block; font-weight: 700; margin-bottom: 8px; }
+.pesquisa__linha { display: flex; gap: 10px; flex-wrap: wrap; }
+.pesquisa__linha input { flex: 1 1 260px; min-height: 48px; padding: 0 14px; border: 1px solid var(--linha); border-radius: 10px; background: #fff; color: var(--tinta); font: inherit; }
+.pesquisa__linha input:focus-visible { outline: 3px solid var(--cor); outline-offset: 2px; }
+.pesquisa__estado { margin: 32px 0 12px; color: var(--tinta-suave); }
+.pesquisa__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.pesquisa__lista li { padding: 18px 20px; border: 1px solid var(--linha); border-radius: 12px; background: var(--papel); display: grid; gap: 4px; }
+.pesquisa__lista a { font-family: var(--letra-titulos), serif; font-size: 1.25rem; font-weight: 600; color: var(--tinta); }
+.pesquisa__lista p { margin: 0; color: var(--tinta-suave); }
+.pesquisa__lista mark { background: var(--cor-suave); color: inherit; }

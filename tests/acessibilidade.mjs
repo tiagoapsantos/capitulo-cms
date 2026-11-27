@@ -28,6 +28,7 @@ const PAGINAS = [
   `${C}/orgaos-sociais`,
   `${C}/documentos`,
   `${C}/contactos`,
+  `${C}/pesquisa?q=queijo`,
   `${C}/p/historia-da-confraria`,
 ]
 

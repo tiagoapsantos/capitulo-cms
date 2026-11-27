@@ -86,6 +86,12 @@ export function Cabecalho({ org, itens }: { org: Organizacao; itens: ItemMenu[] 
                 )}
               </li>
             ))}
+            <li>
+              <Link className="menu__pesquisa" href={`/${org.identificador}/pesquisa`}>
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+                Pesquisar
+              </Link>
+            </li>
           </ul>
         </nav>
       </div>
