@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Capítulo · painel de gestão</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; width: 1600px; height: 1160px; overflow: hidden;
+    font-family: Georgia, 'Times New Roman', serif;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(255, 236, 214, 0.9), transparent 45%),
+      radial-gradient(circle at 92% 95%, rgba(122, 46, 31, 0.35), transparent 50%),
+      #efe4d6;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+  }
+  .janela {
+    width: 1440px; border-radius: 14px; overflow: hidden; background: #fff;
+    box-shadow: 0 2px 6px rgba(42, 29, 23, 0.12), 0 30px 80px rgba(42, 29, 23, 0.28);
+  }
+  .barra {
+    height: 44px; background: #f3eee8; border-bottom: 1px solid #e2d8cc;
+    display: flex; align-items: center; gap: 14px; padding: 0 16px;
+  }
+  .pontos { display: flex; gap: 8px; }
+  .pontos span { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .endereco {
+    flex: 1; max-width: 620px; margin: 0 auto; height: 28px; border-radius: 8px; background: #fff;
+    border: 1px solid #e2d8cc; color: #5e4f45; font: 14px/26px system-ui, sans-serif; text-align: center;
+  }
+  .janela img { display: block; width: 1440px; height: 900px; object-fit: cover; object-position: top; }
+  .legenda { text-align: center; color: #2a1d17; }
+  .legenda strong { display: block; font-size: 30px; font-weight: 600; }
+  .legenda span { font: 18px system-ui, sans-serif; color: #5e4f45; }
+</style>
+</head>
+<body>
+  <div class="janela">
+    <div class="barra">
+      <div class="pontos"><span style="background:#e0675a"></span><span style="background:#e7b54a"></span><span style="background:#6bb26a"></span></div>
+      <div class="endereco">confrariadoqueijo.exemplo/admin</div>
+    </div>
+    <img src="capturas/cms-inicio.png" alt="Capítulo · painel de gestão">
+  </div>
+  <p class="legenda"><strong>Capítulo · painel de gestão</strong><span>Início do painel: atalhos para as tarefas mais comuns, alterações recentes e listas por grupo.</span></p>
+</body>
+</html>

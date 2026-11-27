@@ -1,0 +1,41 @@
+# Dependências e compilação
+node_modules/
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# Segredos (nunca no Git). O modelo .env.example fica no Git.
+.env
+.env.*
+!.env.example
+
+# Base de dados local e ficheiros enviados no painel
+*.db
+*.db-*
+*.sqlite
+/dados/
+/media/
+/ficheiros/
+
+# Testes
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Diversos
+.DS_Store
+Thumbs.db
+*.pem
+/.idea/*
+!/.idea/runConfigurations
+.vercel
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
