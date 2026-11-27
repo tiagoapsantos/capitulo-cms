@@ -31,7 +31,9 @@ const PAGINAS = [
   `${C}/p/historia-da-confraria`,
 ]
 
-const browser = await chromium.launch({ channel: 'msedge', headless: true })
+// Navegador: Microsoft Edge instalado (por omissão) ou o Chromium do Playwright (NAVEGADOR=chromium, usado no GitHub Actions).
+const canal = process.env.NAVEGADOR || 'msedge'
+const browser = await chromium.launch({ headless: true, ...(canal === 'chromium' ? {} : { channel: canal }) })
 const contexto = await browser.newContext({ viewport: { width: 1280, height: 900 } })
 let total = 0
 

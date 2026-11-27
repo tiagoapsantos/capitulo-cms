@@ -15,7 +15,9 @@ const CONFRARIA = 'confraria-queijo-serra-alta'
 const LARGURA = 1440
 const ALTURA = 900
 
-const browser = await chromium.launch({ channel: 'msedge', headless: true })
+// Navegador: Microsoft Edge instalado (por omissão) ou o Chromium do Playwright (NAVEGADOR=chromium, usado no GitHub Actions).
+const canal = process.env.NAVEGADOR || 'msedge'
+const browser = await chromium.launch({ headless: true, ...(canal === 'chromium' ? {} : { channel: canal }) })
 const contexto = await browser.newContext({ viewport: { width: LARGURA, height: ALTURA }, colorScheme: 'light', deviceScaleFactor: 1 })
 const pagina = await contexto.newPage()
 await mkdir(path.join(PASTA, 'capturas'), { recursive: true })

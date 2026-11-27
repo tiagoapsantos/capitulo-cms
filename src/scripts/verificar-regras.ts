@@ -15,6 +15,22 @@ const hoje = new Date().toISOString()
 const criados: Array<{ collection: 'organizacoes' | 'utilizadores' | 'noticias' | 'eventos' | 'paginas'; id: number | string }> = []
 
 try {
+  // Numa base de dados vazia (ex.: GitHub Actions), o primeiro utilizador criado fica administrador.
+  // Cria-se primeiro um administrador temporário, para os perfis de teste ficarem com o perfil pedido.
+  const { totalDocs } = await payload.count({ collection: 'utilizadores' })
+  if (totalDocs === 0) {
+    const adminTemp = await payload.create({
+      collection: 'utilizadores',
+      data: {
+        email: `admin-temp-${sufixo}@exemplo.test`,
+        password: `Teste-${sufixo}-${Math.random().toString(36).slice(2)}`,
+        nome: 'Administrador temporário',
+        perfil: 'admin',
+      },
+    })
+    criados.push({ collection: 'utilizadores', id: adminTemp.id })
+  }
+
   const federacao = await payload.create({
     collection: 'organizacoes',
     data: { nome: 'Federação de teste', identificador: `fed-${sufixo}`, tipo: 'federacao' },

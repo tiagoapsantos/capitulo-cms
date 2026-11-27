@@ -1,0 +1,73 @@
+# Verificações automáticas: correm em cada envio e em cada pedido de alteração.
+# 1. Tipos (TypeScript)  2. Regras de acesso (16 verificações)  3. Compilação de produção
+# 4. Acessibilidade WCAG 2.1 A/AA (axe-core) nas páginas públicas, com os exemplos fictícios.
+name: Verificações
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verificacoes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    # Só no repositório público (no privado não gasta minutos do GitHub Actions).
+    if: github.repository == 'tiagoapsantos/capitulo-cms'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NODE_OPTIONS: --no-deprecation
+      DATABASE_URL: file:./dados/capitulo.db
+      SITE_URL: http://localhost:3100
+      NAVEGADOR: chromium
+    steps:
+      - name: Obter o código
+        uses: actions/checkout@v5
+
+      - name: Node.js 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Configuração de teste (segredo gerado na hora, nunca guardado)
+        run: |
+          mkdir -p dados
+          echo "PAYLOAD_SECRET=$(node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))")" >> .env
+          echo "DATABASE_URL=$DATABASE_URL" >> .env
+          echo "SITE_URL=$SITE_URL" >> .env
+
+      - name: Tipos (TypeScript)
+        run: npm run typecheck
+
+      - name: Regras de acesso
+        run: npm run verificar:regras
+
+      - name: Conteúdos de exemplo (fictícios)
+        run: npm run exemplos
+
+      - name: Compilação de produção
+        run: npm run build
+
+      - name: Navegador para os testes
+        run: npx playwright install --with-deps chromium
+
+      - name: Acessibilidade (WCAG 2.1 A/AA)
+        run: |
+          npm run start -- -p 3100 > servidor.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://localhost:3100/ > /dev/null && break; sleep 2; done
+          npm run testar:acessibilidade
+
+      - name: Registo do servidor (se algo falhar)
+        if: failure()
+        run: tail -n 80 servidor.log || true
