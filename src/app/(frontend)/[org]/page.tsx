@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { ImagemCartao, LinhaEvento } from '@/componentes/site'
+import { CapaOrganizacao, ImagemCartao, LinhaEvento } from '@/componentes/site'
 import {
   calendarioDaFederacao,
   confrariasDe,
@@ -136,7 +136,7 @@ export default async function Inicio({ params }: Props) {
               <div className="grelha">
                 {confrarias.slice(0, 6).map((c) => (
                   <Link key={c.id} className="cartao tema" href={`/${c.identificador}`} style={{ ['--cor' as string]: c.corPrincipal ?? undefined }}>
-                    <ImagemCartao img={c.emblema} />
+                    <CapaOrganizacao org={c} />
                     <div className="cartao__corpo">
                       <h3>{c.nome}</h3>
                       {c.lema ? <p>{c.lema}</p> : null}

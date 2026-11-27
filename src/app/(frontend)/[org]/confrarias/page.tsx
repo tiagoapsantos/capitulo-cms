@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { CabecaPagina, ImagemCartao } from '@/componentes/site'
+import { CabecaPagina, CapaOrganizacao } from '@/componentes/site'
 import { confrariasDe, obterOrganizacao } from '@/lib/dados'
 
 export const metadata = { title: 'Confrarias' }
@@ -19,7 +19,7 @@ export default async function Confrarias({ params }: { params: Promise<{ org: st
             <div className="grelha">
               {confrarias.map((c) => (
                 <Link key={c.id} className="cartao tema" href={`/${c.identificador}`} style={{ ['--cor' as string]: c.corPrincipal ?? undefined }}>
-                  <ImagemCartao img={c.emblema} />
+                  <CapaOrganizacao org={c} />
                   <div className="cartao__corpo">
                     <h2 style={{ fontSize: '1.3rem', margin: 0 }}>{c.nome}</h2>
                     {c.lema ? <p>{c.lema}</p> : null}

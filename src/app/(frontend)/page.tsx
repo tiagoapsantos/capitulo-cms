@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
-import { ImagemCartao } from '@/componentes/site'
-import { obterPayload } from '@/lib/dados'
+import { CapaOrganizacao } from '@/componentes/site'
+import { capaDaOrganizacao, obterPayload, urlImagem } from '@/lib/dados'
 
 /** Página de entrada da plataforma: apresenta o Capítulo e liga às federações e confrarias. */
 export default async function Entrada() {
@@ -9,10 +9,14 @@ export default async function Entrada() {
   const { docs: orgs } = await payload.find({ collection: 'organizacoes', sort: 'nome', limit: 200, depth: 1 })
   const federacoes = orgs.filter((o) => o.tipo === 'federacao')
   const confrarias = orgs.filter((o) => o.tipo === 'confraria')
+  // Fotografia do destaque: a capa da primeira federação (ou da primeira organização).
+  const primeira = federacoes[0] ?? orgs[0]
+  const fundo = primeira ? urlImagem(await capaDaOrganizacao(primeira), 'largo') : null
 
   return (
     <main id="conteudo">
       <section className="destaque">
+        {fundo ? <img src={fundo} alt="" /> : null}
         <div className="envolver">
           <p className="rotulo">Plataforma de sites</p>
           <h1>Capítulo</h1>
@@ -43,7 +47,7 @@ export default async function Entrada() {
             <div className="grelha">
               {[...federacoes, ...confrarias].map((o) => (
                 <Link key={o.id} className="cartao tema" href={`/${o.identificador}`} style={{ ['--cor' as string]: o.corPrincipal ?? undefined }}>
-                  <ImagemCartao img={o.emblema} />
+                  <CapaOrganizacao org={o} />
                   <div className="cartao__corpo">
                     <span className="rotulo">{o.tipo === 'federacao' ? 'Federação' : 'Confraria'}</span>
                     <h3>{o.nome}</h3>

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import React from 'react'
 
-import { diaMes, textoAlt, urlImagem, type Organizacao } from '@/lib/dados'
+import { capaDaOrganizacao, diaMes, textoAlt, urlImagem, type Organizacao } from '@/lib/dados'
 import type { Evento, Menu, Pagina } from '@/payload-types'
 
 /** Ligações por omissão do menu, conforme os módulos ligados (quando a organização ainda não tem menu próprio). */
@@ -184,6 +184,11 @@ export function CabecaPagina({
 export function ImagemCartao({ img }: { img: unknown }) {
   const url = urlImagem(img, 'cartao')
   return url ? <img className="cartao__imagem" src={url} alt={textoAlt(img)} loading="lazy" /> : <div className="cartao__vazio" aria-hidden="true" />
+}
+
+/** Imagem do cartão de uma organização (emblema, ou fotografia do produto ou da galeria). */
+export async function CapaOrganizacao({ org }: { org: Organizacao }) {
+  return <ImagemCartao img={await capaDaOrganizacao(org)} />
 }
 
 export function LinhaEvento({ evento, href, mostrarOrg }: { evento: Evento; href: string; mostrarOrg?: string }) {

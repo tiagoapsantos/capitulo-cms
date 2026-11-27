@@ -86,6 +86,18 @@ export async function calendarioDaFederacao(federacaoId: number | string, limite
   return docs
 }
 
+/**
+ * Imagem de capa de uma organização para cartões: o emblema; se não houver, a fotografia do produto;
+ * se não houver, a primeira fotografia da galeria mais recente.
+ */
+export const capaDaOrganizacao = cache(async (org: Organizacao): Promise<unknown> => {
+  if (org.emblema && typeof org.emblema === 'object') return org.emblema
+  const [produto] = await listar<{ imagem?: unknown }>('produtos', org.id, { limite: 1 })
+  if (produto?.imagem) return produto.imagem
+  const [galeria] = await listar<{ fotografias?: Array<{ imagem?: unknown }> }>('galerias', org.id, { limite: 1, ordem: '-data' })
+  return galeria?.fotografias?.[0]?.imagem ?? null
+})
+
 /** Endereço de uma imagem (tamanho preferido, se existir). */
 export function urlImagem(img: unknown, tamanho?: 'miniatura' | 'cartao' | 'largo'): string | null {
   if (!img || typeof img !== 'object') return null
