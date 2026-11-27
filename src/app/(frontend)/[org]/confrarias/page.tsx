@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { CabecaPagina, CapaOrganizacao } from '@/componentes/site'
+import { CabecaPagina, CapaOrganizacao, MapaConfrarias } from '@/componentes/site'
 import { confrariasDe, obterOrganizacao } from '@/lib/dados'
 
 export const metadata = { title: 'Confrarias' }
@@ -15,6 +15,7 @@ export default async function Confrarias({ params }: { params: Promise<{ org: st
       <CabecaPagina org={org} titulo="As confrarias" entrada={`Confrarias membros da ${org.nome}.`} />
       <section className="seccao">
         <div className="envolver">
+          <MapaConfrarias confrarias={confrarias} regiao={org.nome.replace(/^Federação (das|dos|de) /i, '').replace(/^Confrarias (da|do|de) /i, '')} />
           {confrarias.length ? (
             <div className="grelha">
               {confrarias.map((c) => (

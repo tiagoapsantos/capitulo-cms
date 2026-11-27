@@ -109,12 +109,14 @@ type DadosConfraria = {
   noticias: Array<{ titulo: string; resumo: string; dias: number; texto: string[]; foto?: string }>
   cargos: Array<['direcao' | 'assembleia' | 'fiscal', string]>
   galeria?: string[]
+  mapa: [number, number]
 }
 
 const CONFRARIAS: DadosConfraria[] = [
   {
     nome: 'Confraria do Queijo da Serra Alta',
     identificador: 'confraria-queijo-serra-alta',
+    mapa: [34, 32],
     cor: '#8A4B12',
     lema: 'Exemplo fictício: guardiões de um queijo de ovelha curado nas encostas da serra.',
     produto: {
@@ -191,6 +193,7 @@ const CONFRARIAS: DadosConfraria[] = [
   {
     nome: 'Confraria do Pão de Centeio de Vale Fundo',
     identificador: 'confraria-pao-centeio',
+    mapa: [58, 70],
     cor: '#6B3A2A',
     lema: 'Exemplo fictício: o pão escuro dos fornos comunitários.',
     produto: {
@@ -239,6 +242,7 @@ const CONFRARIAS: DadosConfraria[] = [
   {
     nome: 'Confraria do Mel de Urze',
     identificador: 'confraria-mel-urze',
+    mapa: [76, 36],
     cor: '#9A6A00',
     lema: 'Exemplo fictício: o mel escuro das urzes de montanha.',
     produto: {
@@ -294,6 +298,8 @@ for (const c of CONFRARIAS) {
       corPrincipal: c.cor,
       lema: c.lema,
       email: `geral@${c.identificador}.exemplo.test`,
+      mapaX: c.mapa[0],
+      mapaY: c.mapa[1],
     },
   })
   const comum = { organizacao: org.id, _status: 'published' as const }

@@ -205,3 +205,14 @@ a.evento:hover h3 { color: var(--cor); }
 .pesquisa__lista a { font-family: var(--letra-titulos), serif; font-size: 1.25rem; font-weight: 600; color: var(--tinta); }
 .pesquisa__lista p { margin: 0; color: var(--tinta-suave); }
 .pesquisa__lista mark { background: var(--cor-suave); color: inherit; }
+
+/* Mapa das confrarias */
+.mapa { margin: 0 0 40px; }
+.mapa svg { display: block; width: 100%; height: auto; border: 1px solid var(--linha); border-radius: 16px; overflow: hidden; }
+.mapa__ponto:hover circle:last-of-type, .mapa__ponto:focus-visible circle:last-of-type { stroke: var(--tinta); }
+.mapa__ponto:focus-visible { outline: none; }
+.mapa__ponto:focus-visible circle:first-of-type { stroke: var(--tinta); stroke-width: 4; fill-opacity: .3; }
+.mapa figcaption { margin-top: 10px; color: var(--tinta-suave); font-size: 0.9rem; }
+@media (max-width: 640px) {
+  .mapa__ponto text { font-size: 40px; transform: translateY(16px); }
+}

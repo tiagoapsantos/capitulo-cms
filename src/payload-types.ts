@@ -199,6 +199,8 @@ export interface Organizacoe {
    */
   corPrincipal?: string | null;
   lema?: string | null;
+  mapaX?: number | null;
+  mapaY?: number | null;
   email?: string | null;
   telefone?: string | null;
   morada?: string | null;
@@ -976,6 +978,8 @@ export interface OrganizacoesSelect<T extends boolean = true> {
   emblema?: T;
   corPrincipal?: T;
   lema?: T;
+  mapaX?: T;
+  mapaY?: T;
   email?: T;
   telefone?: T;
   morada?: T;

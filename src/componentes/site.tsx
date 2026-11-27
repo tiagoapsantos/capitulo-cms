@@ -214,3 +214,40 @@ export function LinhaEvento({ evento, href, mostrarOrg }: { evento: Evento; href
     </Link>
   )
 }
+
+/** Mapa esquemático (sem escala) das confrarias de uma federação, com a posição definida no painel. */
+export function MapaConfrarias({ confrarias, regiao }: { confrarias: Organizacao[]; regiao: string }) {
+  const pontos = confrarias.filter((c) => typeof c.mapaX === 'number' && typeof c.mapaY === 'number')
+  if (!pontos.length) return null
+  const x = (v: number) => 70 + (v / 100) * 860
+  const y = (v: number) => 50 + (v / 100) * 440
+  const curto = (nome: string) => nome.replace(/^Confraria (do|da|dos|das|de) /i, '')
+  return (
+    <figure className="mapa">
+      <svg viewBox="0 0 1000 540" role="group" aria-label={`Mapa esquemático das confrarias da ${regiao}`}>
+        <g aria-hidden="true" fill="none" strokeLinecap="round">
+          <rect width="1000" height="540" fill="var(--cor-suave)" />
+          <g stroke="var(--cor)" strokeOpacity=".22" strokeWidth="2">
+            <path d="M40 300 C 160 160, 300 120, 420 190 S 640 120, 760 170 S 930 230, 980 180" />
+            <path d="M40 340 C 170 210, 300 175, 420 235 S 640 170, 760 215 S 930 270, 980 230" />
+            <path d="M40 380 C 180 260, 300 230, 420 280 S 640 220, 760 260 S 930 310, 980 280" />
+            <path d="M180 120 C 240 70, 330 70, 380 120 S 300 190, 230 170 S 150 150, 180 120 Z" />
+            <path d="M660 90 C 720 50, 800 60, 830 100 S 780 160, 720 150 S 630 120, 660 90 Z" />
+          </g>
+          <path d="M0 470 C 160 440, 260 500, 420 450 S 700 380, 860 430 S 960 470, 1000 450" stroke="#5f8aa0" strokeOpacity=".55" strokeWidth="6" />
+          <text x="300" y="108" fill="var(--cor)" fillOpacity=".55" fontSize="20" fontStyle="italic">{regiao}</text>
+        </g>
+        {pontos.map((c) => (
+          <a key={c.id} href={`/${c.identificador}`} aria-label={c.nome} className="mapa__ponto">
+            <circle cx={x(c.mapaX!)} cy={y(c.mapaY!)} r="26" fill={c.corPrincipal ?? 'var(--cor)'} fillOpacity=".18" />
+            <circle cx={x(c.mapaX!)} cy={y(c.mapaY!)} r="12" fill={c.corPrincipal ?? 'var(--cor)'} stroke="#fff" strokeWidth="3" />
+            <text x={x(c.mapaX!)} y={y(c.mapaY!) + 50} textAnchor="middle" fontSize="22" fontWeight="700" fill="var(--tinta)" stroke="var(--cor-suave)" strokeWidth="6" paintOrder="stroke">
+              {curto(c.nome)}
+            </text>
+          </a>
+        ))}
+      </svg>
+      <figcaption>Mapa esquemático e sem escala. Selecione uma confraria para abrir o seu site.</figcaption>
+    </figure>
+  )
+}

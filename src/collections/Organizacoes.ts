@@ -110,6 +110,24 @@ export const Organizacoes: CollectionConfig = {
     },
     {
       type: 'collapsible',
+      label: 'Lugar no mapa da federação',
+      admin: {
+        initCollapsed: true,
+        condition: (dados) => dados?.tipo === 'confraria',
+        description: 'Onde aparece esta confraria no mapa da página "Confrarias" da federação. 0 = esquerda/cima, 100 = direita/baixo. Deixe vazio para não aparecer.',
+      },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'mapaX', label: 'Da esquerda (0 a 100)', type: 'number', min: 0, max: 100 },
+            { name: 'mapaY', label: 'De cima (0 a 100)', type: 'number', min: 0, max: 100 },
+          ],
+        },
+      ],
+    },
+    {
+      type: 'collapsible',
       label: 'Contactos (visíveis no site)',
       fields: [
         {
