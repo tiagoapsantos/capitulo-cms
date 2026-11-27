@@ -118,6 +118,9 @@ const AJUSTES: Record<string, Record<string, string>> = {
   },
   version: {
     versions: 'Histórico de alterações',
+    publish: 'Publicar no site',
+    publishChanges: 'Publicar no site',
+    saveDraft: 'Guardar rascunho',
   },
 }
 

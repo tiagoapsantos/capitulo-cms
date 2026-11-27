@@ -2,11 +2,18 @@
 
 [![Verificações](https://github.com/tiagoapsantos/capitulo-cms/actions/workflows/verificacoes.yml/badge.svg)](https://github.com/tiagoapsantos/capitulo-cms/actions/workflows/verificacoes.yml)
 
+**Português** · [English](README.en.md)
+
 Plataforma de sites para **confrarias gastronómicas** e a sua **federação**: cada organização tem o seu site,
 todas geridas num só painel (CMS) muito simples, pensado para quem não é técnico.
 Projeto pessoal de portefólio de Tiago Santos. Todos os conteúdos de exemplo são fictícios.
 
 Guia de instalação em produção (UE): [`docs/ALOJAMENTO.md`](docs/ALOJAMENTO.md).
+
+- **Demonstração (estática, sem painel):** https://tiagoapsantos.github.io/capitulo-demo/
+- **Estudo de caso:** https://tiagoapsantos.github.io/projects/capitulo/
+
+![Painel: entrar, Início, marcar um evento e vê-lo no site](mockups/painel-demo.gif)
 
 ## Tecnologia
 
@@ -44,6 +51,7 @@ Com o servidor a correr (porta 3100):
 ```powershell
 npm run testar:acessibilidade   # WCAG 2.1 A/AA com axe-core em 20 páginas públicas (usa o Microsoft Edge)
 node mockups/gerar.mjs          # volta a gerar os mockups do portefólio
+node mockups/gerar-gif.mjs      # volta a gerar o GIF do painel (SITE_URL=http://localhost:3100 no servidor)
 ```
 
 Notas:
