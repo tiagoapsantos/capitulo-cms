@@ -1,5 +1,7 @@
 # Capítulo
 
+[![Verificações](https://github.com/tiagoapsantos/capitulo-cms/actions/workflows/verificacoes.yml/badge.svg)](https://github.com/tiagoapsantos/capitulo-cms/actions/workflows/verificacoes.yml)
+
 Plataforma de sites para **confrarias gastronómicas** e a sua **federação**: cada organização tem o seu site,
 todas geridas num só painel (CMS) muito simples, pensado para quem não é técnico.
 Projeto pessoal de portefólio de Tiago Santos. Todos os conteúdos de exemplo são fictícios.
@@ -68,6 +70,12 @@ Notas:
 ## Perfis
 
 Administrador da plataforma · Gestor da federação · Gestor de confraria · Editor.
+
+## Verificações automáticas
+
+Em cada envio para o GitHub, o [GitHub Actions](.github/workflows/verificacoes.yml) verifica os tipos (TypeScript),
+as 16 regras de acesso, a compilação de produção e a acessibilidade WCAG 2.1 A/AA das páginas públicas,
+numa base de dados nova com os conteúdos de exemplo.
 
 ## Segurança (resumo)
 
