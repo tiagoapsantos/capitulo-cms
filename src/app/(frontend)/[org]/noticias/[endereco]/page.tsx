@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 
 import { CabecaPagina } from '@/componentes/site'
 import { dataCurta, moduloLigado, obterOrganizacao, obterPorEndereco, textoAlt, urlImagem } from '@/lib/dados'
+import { metadadosPartilha } from '@/lib/seo'
 import type { Noticia } from '@/payload-types'
 
 type Props = { params: Promise<{ org: string; endereco: string }> }
@@ -18,7 +19,8 @@ async function carregar(props: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const r = await carregar(props)
-  return { title: r?.noticia.titulo, description: r?.noticia.resumo ?? undefined }
+  if (!r) return {}
+  return metadadosPartilha({ titulo: r.noticia.titulo, descricao: r.noticia.resumo, caminho: `/${r.org.identificador}/noticias/${r.noticia.endereco}`, imagem: r.noticia.imagem, org: r.org, tipo: 'article' })
 }
 
 export default async function NoticiaPagina(props: Props) {

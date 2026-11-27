@@ -41,12 +41,15 @@ Demonstração com conteúdos fictícios. O painel de gestão (CMS) não está d
 
 function tratarHtml(html) {
   let h = html
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '') // o site público não precisa de JavaScript
+    // O site público não precisa de JavaScript; ficam só os dados estruturados (JSON-LD) dos eventos.
+    .replace(/<script\b(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/gi, '')
     .replace(/<link\b[^>]*\bas="script"[^>]*>/gi, '')
   // "Entrar no painel" leva ao projeto no portefólio (não há painel na demonstração).
   h = h.replace(/href="\/admin"/g, `href="${PORTEFOLIO}"`).replace(/>Entrar no painel</g, '>Ver imagens do painel<')
   h = comBase(h)
   h = h.replace(/<body([^>]*)>/, `<body$1>${AVISO}`)
+  // Demonstração com conteúdos fictícios: fora dos motores de pesquisa (a partilha nas redes continua a funcionar).
+  h = h.replace('<head>', '<head><meta name="robots" content="noindex, nofollow"/>')
   return h
 }
 
@@ -119,6 +122,8 @@ while (filaFicheiros.length) {
 const r404 = await fetch(SERVIDOR + '/pagina-que-nao-existe-xyz')
 await guardar(path.join(DESTINO, '404.html'), tratarHtml(await r404.text()))
 await guardar(path.join(DESTINO, '.nojekyll'), '')
+// Nota: num site de projeto do GitHub Pages, o robots.txt só conta na raiz do domínio; o "noindex" de cada página é que protege.
+await guardar(path.join(DESTINO, 'robots.txt'), 'User-agent: *\nDisallow: /\n')
 await guardar(
   path.join(DESTINO, 'README.md'),
   `# Capítulo · demonstração\n\nVersão estática (sem painel) do site público do [Capítulo](${PORTEFOLIO}), com conteúdos fictícios.\nGerada automaticamente com \`scripts/exportar-demo.mjs\` a partir do código em https://github.com/tiagoapsantos/capitulo-cms.\nFotografias: Unsplash (Licença Unsplash).\n`,

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 
 import { CabecaPagina } from '@/componentes/site'
 import { moduloLigado, obterOrganizacao, obterPorEndereco, textoAlt, urlImagem } from '@/lib/dados'
+import { metadadosPartilha } from '@/lib/seo'
 import type { Receita } from '@/payload-types'
 
 type Props = { params: Promise<{ org: string; endereco: string }> }
@@ -18,7 +19,9 @@ async function carregar(props: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const r = await carregar(props)
-  return { title: r?.receita.titulo }
+  if (!r) return {}
+  const ingredientes = r.receita.ingredientes?.map((i) => i.ingrediente).slice(0, 6).join(', ')
+  return metadadosPartilha({ titulo: r.receita.titulo, descricao: [r.receita.tempo, ingredientes].filter(Boolean).join(' · '), caminho: `/${r.org.identificador}/receitas/${r.receita.endereco}`, imagem: r.receita.imagem, org: r.org, tipo: 'article' })
 }
 
 export default async function ReceitaPagina(props: Props) {

@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { CapaOrganizacao, ImagemCartao, LinhaEvento } from '@/componentes/site'
 import {
   calendarioDaFederacao,
+  capaDaOrganizacao,
   confrariasDe,
   dataCurta,
   listar,
@@ -13,13 +14,16 @@ import {
   textoAlt,
   urlImagem,
 } from '@/lib/dados'
+import { metadadosPartilha } from '@/lib/seo'
 import type { Evento, Galeria, Noticia, Produto, Receita } from '@/payload-types'
 
 type Props = { params: Promise<{ org: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const org = await obterOrganizacao((await params).org)
-  return { title: { absolute: org?.nome ?? 'Capítulo' }, description: org?.lema ?? undefined }
+  if (!org) return { title: 'Capítulo' }
+  const m = metadadosPartilha({ titulo: org.nome, descricao: org.lema, caminho: `/${org.identificador}`, imagem: await capaDaOrganizacao(org), org })
+  return { ...m, title: { absolute: org.nome } }
 }
 
 export default async function Inicio({ params }: Props) {

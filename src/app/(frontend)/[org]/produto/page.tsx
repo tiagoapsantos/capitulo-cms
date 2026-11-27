@@ -4,9 +4,15 @@ import { notFound } from 'next/navigation'
 
 import { CabecaPagina, ImagemCartao } from '@/componentes/site'
 import { listar, moduloLigado, obterOrganizacao, textoAlt, urlImagem } from '@/lib/dados'
+import { metadadosPartilha } from '@/lib/seo'
 import type { Produto, Receita } from '@/payload-types'
 
-export const metadata = { title: 'O produto' }
+export async function generateMetadata({ params }: { params: Promise<{ org: string }> }) {
+  const org = await obterOrganizacao((await params).org)
+  if (!org) return { title: 'O produto' }
+  const [p] = await listar<Produto>('produtos', org.id, { limite: 1 })
+  return metadadosPartilha({ titulo: p?.nome ?? 'O produto', descricao: p?.resumo, caminho: `/${org.identificador}/produto`, imagem: p?.imagem, org })
+}
 
 export default async function ProdutoPagina({ params }: { params: Promise<{ org: string }> }) {
   const org = await obterOrganizacao((await params).org)

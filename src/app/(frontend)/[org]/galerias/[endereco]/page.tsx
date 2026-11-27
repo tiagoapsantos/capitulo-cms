@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { CabecaPagina } from '@/componentes/site'
 import { dataCurta, moduloLigado, obterOrganizacao, obterPorEndereco, textoAlt, urlImagem } from '@/lib/dados'
+import { metadadosPartilha } from '@/lib/seo'
 import type { Galeria } from '@/payload-types'
 
 type Props = { params: Promise<{ org: string; endereco: string }> }
@@ -17,7 +18,8 @@ async function carregar(props: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const r = await carregar(props)
-  return { title: r?.galeria.titulo }
+  if (!r) return {}
+  return metadadosPartilha({ titulo: r.galeria.titulo, descricao: `Fotografias da ${r.org.nome}`, caminho: `/${r.org.identificador}/galerias/${r.galeria.endereco}`, imagem: r.galeria.fotografias?.[0]?.imagem, org: r.org })
 }
 
 export default async function GaleriaPagina(props: Props) {

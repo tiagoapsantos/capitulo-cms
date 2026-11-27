@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 
 import { CabecaPagina } from '@/componentes/site'
 import { dataHora, moduloLigado, obterOrganizacao, obterPorEndereco, textoAlt, urlImagem } from '@/lib/dados'
+import { absoluto, metadadosPartilha } from '@/lib/seo'
 import type { Evento } from '@/payload-types'
 
 type Props = { params: Promise<{ org: string; endereco: string }> }
@@ -26,7 +27,8 @@ async function carregar(props: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const r = await carregar(props)
-  return { title: r?.evento.titulo, description: r?.evento.resumo ?? undefined }
+  if (!r) return {}
+  return metadadosPartilha({ titulo: r.evento.titulo, descricao: [dataHora(r.evento.inicio), r.evento.local, r.evento.resumo].filter(Boolean).join(' · '), caminho: `/${r.org.identificador}/eventos/${r.evento.endereco}`, imagem: r.evento.imagem, org: r.org })
 }
 
 export default async function EventoPagina(props: Props) {
@@ -34,8 +36,32 @@ export default async function EventoPagina(props: Props) {
   if (!r) notFound()
   const { org, evento } = r
   const imagem = urlImagem(evento.imagem, 'largo')
+  // Dados estruturados (schema.org/Event): o Google pode mostrar a data e o local nos resultados.
+  const dadosEvento = {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: evento.titulo,
+    startDate: evento.inicio,
+    ...(evento.fim ? { endDate: evento.fim } : {}),
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: {
+      '@type': 'Place',
+      name: evento.local,
+      address: { '@type': 'PostalAddress', addressLocality: evento.localidade ?? undefined, addressCountry: 'PT' },
+    },
+    ...(evento.resumo ? { description: evento.resumo } : {}),
+    ...(imagem ? { image: [absoluto(imagem)] } : {}),
+    organizer: { '@type': 'Organization', name: org.nome, url: absoluto(`/${org.identificador}`) },
+    url: absoluto(`/${org.identificador}/eventos/${evento.endereco}`),
+  }
   return (
     <>
+      <script
+        type="application/ld+json"
+        // JSON com "<" escapado: o conteúdo nunca fecha a etiqueta <script> (proteção contra XSS).
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(dadosEvento).replace(/</g, '\\u003c') }}
+      />
       <CabecaPagina
         org={org}
         titulo={evento.titulo}
