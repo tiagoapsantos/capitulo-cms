@@ -20,7 +20,9 @@
     "verificar:regras": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/verificar-regras.ts",
     "exemplos": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/exemplos.ts",
     "testar:acessibilidade": "node tests/acessibilidade.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "copia:bd": "node scripts/copia-bd.mjs",
+    "migrar": "cross-env NODE_OPTIONS=--no-deprecation payload migrate"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "^3.94.2",
